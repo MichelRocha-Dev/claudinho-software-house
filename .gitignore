@@ -1,0 +1,15 @@
+﻿
+# Segredos: nunca versionar
+.env
+.env.*
+*.key
+*.pem
+*credentials*
+
+# Arquivos gerados
+*.zip
+
+# Lixo do sistema
+Thumbs.db
+desktop.ini
+.DS_Store

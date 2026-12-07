@@ -1,0 +1,11 @@
+{
+  "name": "software-house",
+  "description": "Team Software House Claudinho: 12 agentes de desenvolvimento em português e a skill do gerente (equipe) com fluxo por marcos, passagem de bastão e memória do projeto em docs/projeto/.",
+  "author": {
+    "name": "MichelRocha-Dev"
+  },
+  "homepage": "https://github.com/MichelRocha-Dev/claudinho-software-house",
+  "repository": "https://github.com/MichelRocha-Dev/claudinho-software-house",
+  "license": "MIT",
+  "keywords": ["software-house", "agentes", "portugues", "equipe", "desenvolvimento"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "claudinho-software-house",
+  "owner": {
+    "name": "MichelRocha-Dev"
+  },
+  "metadata": {
+    "description": "Team Software House Claudinho: um time completo de desenvolvimento de software com IA, em português, com aprovação humana em cada marco."
+  },
+  "plugins": [
+    {
+      "name": "software-house",
+      "source": "./plugins/software-house",
+      "description": "12 agentes (produto, design, arquitetura, banco, backend, frontend, testes, depuração, revisão, segurança, DevOps e documentação) e a skill do gerente, que guarda a memória do projeto em docs/projeto/.",
+      "category": "development"
+    }
+  ]
+}

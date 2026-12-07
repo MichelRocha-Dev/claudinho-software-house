@@ -1,0 +1,5 @@
+# Normaliza fins de linha: o Git guarda LF e cada sistema recebe o seu padrão
+* text=auto
+*.md text
+*.ps1 text eol=crlf
+*.sh text eol=lf
