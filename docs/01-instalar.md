@@ -31,7 +31,7 @@ Não instale agora. Cada projeto instala o que precisar (seção 2 do [catálogo
 O plugin traz todas as regras do time dentro da skill `equipe`. Mas uma skill só "acorda" quando você a chama (`/software-house:equipe ...`) ou faz um pedido que combina com ela ("como está o projeto?"). Para o Claude agir como gerente **em toda conversa de projeto de software**, acrescente ao final do seu `~/.claude/CLAUDE.md` (crie o arquivo se não existir):
 ```markdown
 ## Equipe de subagentes
-- Em projetos de software, siga a skill `/software-house:equipe` (plugin software-house): fluxo por marcos com aprovação, regras, memória do projeto em `docs/projeto/` e catálogo de ferramentas.
+- Em projetos de desenvolvimento de software (sites, apps, sistemas, APIs), siga a skill `/software-house:equipe` (plugin software-house): fluxo por marcos com aprovação, regras, memória do projeto em `docs/projeto/` e catálogo de ferramentas.
 - Sempre me repasse o relatório de cada agente em linguagem simples, porque eu não vejo o que ele escreveu; decisões que ele pedir vêm para mim.
 ```
 > Isso vale para todos os seus projetos. Se preferir que valha só num projeto, cole no `CLAUDE.md` daquele projeto (o comando `iniciar` já faz isso pelo modelo).
