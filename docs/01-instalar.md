@@ -22,10 +22,10 @@ claude plugin install software-house@claudinho-software-house --scope user
 
 ## 3. Núcleo: plugins que o time usa todo dia
 Instale na conta (claude.ai → Plugins), se ainda não tiver, os **obrigatórios**: superpowers, context7, playwright, frontend-design, modern-web-guidance (catálogo oficial) e postgres-skills (marketplace `microsoft/postgres-skills`).
-Os **recomendados** e a loja de cada um estão na seção 1 do [catálogo](plugins/software-house/skills/equipe/referencias/ferramentas.md).
+Os **recomendados** e a loja de cada um estão na seção 1 do [catálogo](../plugins/software-house/skills/equipe/referencias/ferramentas.md).
 
 ## 4. Ferramentas por projeto
-Não instale agora. Cada projeto instala o que precisar (seção 2 do [catálogo](plugins/software-house/skills/equipe/referencias/ferramentas.md)); o comando `/software-house:equipe ferramentas` sugere e instala com a sua aprovação.
+Não instale agora. Cada projeto instala o que precisar (seção 2 do [catálogo](../plugins/software-house/skills/equipe/referencias/ferramentas.md)); o comando `/software-house:equipe ferramentas` sugere e instala com a sua aprovação.
 
 ## 5. Configuração recomendada (fora do projeto)
 O plugin traz todas as regras do time dentro da skill `equipe`. Mas uma skill só "acorda" quando você a chama (`/software-house:equipe ...`) ou faz um pedido que combina com ela ("como está o projeto?"). Para o Claude agir como gerente **em toda conversa de projeto de software**, acrescente ao final do seu `~/.claude/CLAUDE.md` (crie o arquivo se não existir):

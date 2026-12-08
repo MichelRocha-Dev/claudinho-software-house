@@ -85,7 +85,7 @@ Fecha o expediente.
 4. Pergunte se quer fazer o commit (com `/commit`, só com aprovação).
 
 ### ajuda
-Mostre, curto: os comandos desta skill com uma linha cada, os 12 agentes com uma linha cada, a fase atual (se houver `STATUS.md`) e 3 exemplos de pedidos ("crie a tela de login", "por que o teste X falha?", "prepare a publicação"). Para o passo a passo completo, indique o manual: https://github.com/MichelRocha-Dev/claudinho-software-house/blob/main/MANUAL.md
+Mostre, curto: os comandos desta skill com uma linha cada, os 12 agentes com uma linha cada, a fase atual (se houver `STATUS.md`) e 3 exemplos de pedidos ("crie a tela de login", "por que o teste X falha?", "prepare a publicação"). Para o passo a passo completo, indique o manual: https://github.com/MichelRocha-Dev/claudinho-software-house/blob/main/docs/02-usar.md
 
 ### ferramentas
 1. Liste o que está disponível nesta sessão (skills e ferramentas que você enxerga) e o que o `CLAUDE.md` do projeto diz usar.
@@ -104,16 +104,16 @@ Procura ferramentas novas (skills, plugins, MCPs) e mantém o catálogo atualiza
 **Onde está o repositório do time?** O plugin instalado é uma cópia que não se edita. As mudanças vão para o repositório `claudinho-software-house`: se a pasta atual é ele, edite aqui; senão, procure em `~/dev/claudinho-software-house`; se não achar, mostre o texto para o usuário colar.
 
 **`catalogo`, dentro do repositório do time** (pesquisa geral):
-1. Leia `referencias/ferramentas.md` (o que já temos) e `catalogo/SUGESTOES.md` (o que os projetos sugeriram).
+1. Leia `referencias/ferramentas.md` (o que já temos) e `docs/sugestoes-de-ferramentas.md` (o que os projetos sugeriram).
 2. Pesquise nas fontes da seção "Onde procurar" do catálogo, só o que mudou desde a data "Conferido em".
 3. Avalie cada achado pelos "Critérios" do catálogo (inclusive ler o conteúdo antes de recomendar).
 4. Mostre uma tabela: ferramenta · para que serve · qual agente usa · **onde fica** (núcleo na conta / por projeto / não recomendado) · motivo.
-5. Com aprovação: edite `ferramentas.md` (linha nova e data "Conferido em"), a dica "use se disponível" no agente certo, o `CHANGELOG.md`, e limpe de `SUGESTOES.md` o que foi resolvido. Commit e push só com aprovação específica; depois o usuário atualiza o plugin.
+5. Com aprovação: edite `ferramentas.md` (linha nova e data "Conferido em"), a dica "use se disponível" no agente certo, o `CHANGELOG.md`, e limpe de `docs/sugestoes-de-ferramentas.md` o que foi resolvido. Commit e push só com aprovação específica; depois o usuário atualiza o plugin.
 
 **`catalogo`, dentro de um projeto** (pesquisa focada):
 1. Veja a fase e as áreas do projeto (`STATUS.md`, `CLAUDE.md`) e o que o catálogo já oferece para elas.
 2. Pesquise só o que o projeto precisa e o catálogo não cobre.
-3. Mostre o que achou. O que servir agora → comando `ferramentas` para instalar no projeto. O que servir para outros projetos → acrescente uma linha em `catalogo/SUGESTOES.md` do repositório do time (com aprovação).
+3. Mostre o que achou. O que servir agora → comando `ferramentas` para instalar no projeto. O que servir para outros projetos → acrescente uma linha em `docs/sugestoes-de-ferramentas.md` do repositório do time (com aprovação).
 
 **`catalogo <nome>`** (avaliar uma ferramenta específica): leia o README e, se instalada, `claude plugin details <nome>`; avalie pelos critérios; pergunte **"é para todo projeto ou só para alguns?"**; proponha as mudanças como no passo 5 acima.
 

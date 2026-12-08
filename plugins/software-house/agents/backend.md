@@ -5,6 +5,7 @@ tools:
   - Read
   - Glob
   - Grep
+  - Skill
   - Write
   - Edit
   - Bash

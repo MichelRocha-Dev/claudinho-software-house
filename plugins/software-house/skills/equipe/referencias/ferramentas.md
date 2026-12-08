@@ -77,7 +77,7 @@ Outros plugins que você tenha (aulas, relatórios de custo, estilo de resposta)
 3. Changelog do Claude Code (code.claude.com): recursos novos podem substituir uma ferramenta.
 4. Lojas já usadas aqui (seções 1 e 2): versões novas e plugins novos nelas.
 5. GitHub: busca por "claude code plugin" e "claude skills", ordenada por atualização recente; listas "awesome-claude-code".
-6. `catalogo/SUGESTOES.md` do repositório do time (o que os projetos pediram).
+6. `docs/sugestoes-de-ferramentas.md` do repositório do time (o que os projetos pediram).
 
 ## 5. Critérios para entrar no catálogo
 | Critério | Pergunta |

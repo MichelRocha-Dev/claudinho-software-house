@@ -5,6 +5,7 @@ tools:
   - Read
   - Glob
   - Grep
+  - Skill
   - mcp__plugin_context7_context7__resolve-library-id
   - mcp__plugin_context7_context7__query-docs
 model: sonnet

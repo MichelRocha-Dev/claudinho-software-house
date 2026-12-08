@@ -5,6 +5,7 @@ tools:
   - Read
   - Glob
   - Grep
+  - Skill
   - Write
   - Edit
   - mcp__plugin_postgres-skills_postgres-mcp__postgres_mcp_list_connection_profiles

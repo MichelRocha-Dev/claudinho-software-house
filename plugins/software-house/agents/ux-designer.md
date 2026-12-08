@@ -5,6 +5,7 @@ tools:
   - Read
   - Glob
   - Grep
+  - Skill
 skills:
   - frontend-design:frontend-design
 model: sonnet

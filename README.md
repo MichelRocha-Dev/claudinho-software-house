@@ -2,30 +2,69 @@
 
 Um time completo de desenvolvimento de software com IA para o [Claude Code](https://code.claude.com), **em português** e com **aprovação humana em cada marco**.
 
-12 agentes especialistas + um gerente que guarda a memória do projeto em disco (`docs/projeto/`), para nada se perder entre uma conversa e outra.
+12 agentes especialistas + um gerente que guarda a memória do projeto em arquivos (`docs/projeto/`), para nada se perder entre uma conversa e outra.
 
 **Para quem é:** quem está aprendendo a programar (ou não programa) e quer construir software com IA do jeito que uma empresa faz, entendendo cada passo e decidindo o que entra. Padrão: JavaScript + PostgreSQL, adaptável.
 
-```
-produto ✋ → ux-designer ✋ → arquiteto ✋
-  por tarefa: banco-de-dados → backend / frontend → testador → (depurador) → revisor → seguranca → ✋ commit
-antes de publicar: documentador → revisão de segurança ✋ → devops ✋
-```
+> **Versão 0.2.0 (beta):** em teste. O que já foi testado e o que falta: [docs/o-que-testar.md](docs/o-que-testar.md).
 
-## O que vem no plugin `software-house`
-- **12 agentes**: produto, ux-designer, arquiteto, banco-de-dados, backend, frontend, testador, depurador, revisor, seguranca, devops, documentador. Cada um com ferramentas mínimas, regras de segurança e o bloco **➡️ PASSAGEM** (quem é o próximo).
-- **Skill `equipe`** (o gerente): `iniciar`, `status`, `proximo`, `registrar`, `ajuda`, `ferramentas`, `catalogo`.
-- **Modelos** de `CLAUDE.md`, `STATUS.md`, `DIARIO.md`, documentos de fase, ADR e CHANGELOG.
-- **Catálogo** de ferramentas (animação, 3D, vídeo, deploy, segurança, SEO): quando usar, como instalar por projeto, onde procurar novidades e como avaliar.
+## Por onde começar
+| Eu quero… | Abra |
+|---|---|
+| Instalar e configurar | [docs/01-instalar.md](docs/01-instalar.md) |
+| Aprender a usar no dia a dia | [docs/02-usar.md](docs/02-usar.md) |
+| Saber que ferramentas extras existem e quando instalar | [Catálogo de ferramentas](plugins/software-house/skills/equipe/referencias/ferramentas.md) |
+| Mudar o time ou receber uma versão nova | [docs/03-atualizar.md](docs/03-atualizar.md) |
+| Resolver um problema | [docs/04-problemas-comuns.md](docs/04-problemas-comuns.md) |
+| Entender uma palavra (agente, skill, plugin, MCP…) | [docs/05-glossario.md](docs/05-glossario.md) |
+| Aprender a fazer tudo isso sem IA | [docs/trilha-de-estudos.md](docs/trilha-de-estudos.md) |
 
 ## Começo rápido
-1. Instale pela conta (claude.ai → Plugins → Adicionar marketplace `MichelRocha-Dev/claudinho-software-house`) ou, dentro do Claude Code (versão 2.1.275 ou mais nova):
+1. Instale pela conta: **claude.ai → Plugins → Adicionar marketplace** `MichelRocha-Dev/claudinho-software-house`. Ou, dentro do Claude Code (versão 2.1.275 ou mais nova):
    ```
    /plugin install software-house --marketplace MichelRocha-Dev/claudinho-software-house
    ```
-   Outras formas em [INSTALAR.md](INSTALAR.md).
-2. Abra a pasta de um projeto no Claude Code e digite `/software-house:equipe iniciar`.
-3. Depois, no dia a dia: `/software-house:equipe status` e `/software-house:equipe proximo`.
+2. Feche o Claude por completo e abra de novo.
+3. Na pasta de um projeto, digite `/software-house:equipe iniciar`.
+4. No dia a dia: `/software-house:equipe status` (onde estamos) e `/software-house:equipe proximo` (trabalhar no próximo passo).
+
+## Como o time trabalha
+```mermaid
+flowchart LR
+    P[produto] -->|✋ você aprova| U[ux-designer]
+    U -->|✋| A[arquiteto]
+    A -->|✋ plano e tarefas| T
+    subgraph T[cada tarefa]
+        direction LR
+        B[banco-de-dados] --> BF[backend / frontend] --> Q[testador]
+        Q -->|falhou sem causa óbvia| D[depurador] --> BF
+        Q --> R[revisor] --> S[seguranca]
+    end
+    T -->|✋ commit| Pub
+    subgraph Pub[antes de publicar]
+        direction LR
+        Doc[documentador] --> SR[revisão de segurança] --> Dev[devops]
+    end
+```
+✋ = o time para e pede a sua aprovação. Nada de commit, push, instalação, publicação ou exclusão sem o seu "sim".
+
+## Os 12 agentes
+| Agente | Faz | Escreve código? |
+|---|---|---|
+| produto | Transforma a ideia em requisitos claros | não |
+| ux-designer | Desenha telas, fluxos e textos | não |
+| arquiteto | Escolhe a estrutura e quebra em tarefas | não |
+| banco-de-dados | Tabelas e migrations (não executa) | só migrations |
+| backend | Servidor e API, com testes | sim |
+| frontend | Telas, com testes | sim |
+| testador | Testa tudo, inclusive no navegador local | só testes |
+| depurador | Descobre a causa de bugs e prova com um teste | só testes |
+| revisor | Procura erros e código confuso | não |
+| seguranca | Procura falhas de segurança | não |
+| devops | Prepara ambiente e publicação (não publica) | sim |
+| documentador | README, manuais e decisões | só documentos |
+
+O gerente (a skill `equipe`) tem 7 comandos: `iniciar`, `status`, `proximo`, `registrar`, `ajuda`, `ferramentas` e `catalogo`. Detalhes em [docs/02-usar.md](docs/02-usar.md).
 
 ### Como é usar (exemplo)
 ```text
@@ -40,25 +79,21 @@ Você:     /software-house:equipe registrar   (fim do dia: DIARIO.md e STATUS.md
 ```
 No dia seguinte, `status` mostra onde parou, o próximo passo e as ferramentas úteis para a fase.
 
-Manual completo: [MANUAL.md](MANUAL.md) · Ferramentas: [ferramentas.md](plugins/software-house/skills/equipe/referencias/ferramentas.md) · Aprender sem IA: [aprender/TRILHA.md](aprender/TRILHA.md)
-
-## Estrutura
+## O que tem neste repositório
 ```
-.claude-plugin/marketplace.json      loja (marketplace) com o plugin
-plugins/software-house/
-  .claude-plugin/plugin.json
-  agents/                            os 12 agentes
-  skills/equipe/                     SKILL.md, referencias/, modelos/
-catalogo/SUGESTOES.md                ferramentas sugeridas pelos projetos, à espera de avaliação
-aprender/                            trilha para aprender a profissão sem IA
-docs/O-QUE-TESTAR.md                 testes que ainda faltam
+README.md                       você está aqui
+docs/                           documentação para pessoas, numerada na ordem de leitura
+.claude-plugin/marketplace.json a "loja" que o claude.ai lê
+plugins/software-house/         o plugin (o que o Claude lê)
+  agents/                       os 12 agentes, um arquivo cada
+  skills/equipe/                o gerente: SKILL.md, referencias/ (fluxo e catálogo), modelos/
+CHANGELOG.md                    o que mudou em cada versão
+CONTRIBUTING.md                 como sugerir mudanças
 ```
 
 ## Requisitos
-- Claude Code (app desktop, CLI ou extensão).
-- Plugins obrigatórios do núcleo: superpowers, context7, playwright, postgres-skills, frontend-design, modern-web-guidance (lista com lojas no [catálogo](plugins/software-house/skills/equipe/referencias/ferramentas.md)).
-
-> **Versão 0.1.0 (beta):** ainda não testada de ponta a ponta. Veja [docs/O-QUE-TESTAR.md](docs/O-QUE-TESTAR.md).
+- Claude Code (app desktop, terminal ou extensão).
+- Plugins obrigatórios: superpowers, context7, playwright, postgres-skills, frontend-design, modern-web-guidance (lojas no [catálogo](plugins/software-house/skills/equipe/referencias/ferramentas.md)).
 
 ## Licença
 [MIT](LICENSE) © 2026 MichelRocha-Dev
