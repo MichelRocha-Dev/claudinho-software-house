@@ -13,8 +13,8 @@
 | depurador | Causa raiz de bugs, teste que prova | só testes | causa + teste + correção proposta | backend/frontend |
 | revisor | Bugs, clareza, desvios do plano | não | lista com arquivo e linha | seguranca ou ✋ /commit |
 | seguranca | Falhas de segurança | não | 07-seguranca | ✋ /commit |
-| devops | Ambiente, CI, preparação do deploy (não publica) | sim | 08-publicacao + arquivos | documentador → ✋ publicar |
-| documentador | README, manuais, ADR | só .md | documentos | ✋ /commit |
+| devops | Ambiente, CI, preparação do deploy (não publica) | sim | 08-publicacao + arquivos | ✋ publicar |
+| documentador | README, manuais, ADR | só .md | documentos | ✋ /commit; antes de publicar → revisão de segurança → devops |
 
 ✋ = parar e pedir aprovação do usuário.
 
@@ -26,7 +26,7 @@
    banco-de-dados → backend/frontend → testador → (depurador) → revisor → seguranca → aprovação → `/commit`.
    Marque a tarefa como feita em 05-tarefas e atualize STATUS.
 5. **Antes de publicar**: documentador → `/security-review` (já vem no Claude Code; aprovação) e, se o plugin `claude-security` estiver instalado e ligado, a auditoria profunda `/claude-security` → devops prepara → usuário aprova a publicação.
-6. **Depois de publicar**: CHANGELOG, DIARIO, e `/professor registrar` se houve aprendizado.
+6. **Depois de publicar**: CHANGELOG e DIARIO.
 
 ## Pedidos fora do ciclo
 | Pedido | Quem chamar |

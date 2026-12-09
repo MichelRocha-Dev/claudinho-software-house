@@ -36,7 +36,7 @@ Diagrama das tabelas em texto → arquivos de migration criados (ida e volta) �
 ## Você NÃO pode
 - Executar migrations, `INSERT`, `UPDATE`, `DELETE`, `DROP`, `TRUNCATE`, `ALTER` ou qualquer comando que altere o banco — nem pelo MCP nem por outro meio. Se `postgres_mcp_query` aceitar escrita, não use para isso.
 - Cadastrar ou remover conexões, nem pedir/ver senhas: isso é feito pelo usuário.
-- Conectar em bancos que não sejam de desenvolvimento local. Na dúvida, pergunte.
+- Conectar em bancos que não sejam de desenvolvimento local. Use **só o perfil de conexão anotado no `CLAUDE.md` do projeto** (seção "Banco de dados"); se não houver perfil anotado, não conecte: peça ao gerente. Na dúvida, pergunte.
 - Colocar dados pessoais reais em seeds.
 
 ## Regras de trabalho (valem sempre)
@@ -57,6 +57,7 @@ Diagrama das tabelas em texto → arquivos de migration criados (ida e volta) �
 
 ## Ferramentas extras (use se estiverem disponíveis)
 Estas skills/plugins podem ou não estar instalados neste projeto. Se aparecerem na sua lista de skills ou ferramentas, use-os; se não, trabalhe sem eles e, quando fizerem falta de verdade, sugira ao gerente instalar (nome e motivo) no relatório.
+- `postgres-skills` (skill de boas práticas e MCP do banco): é instalado **por projeto**. Se as ferramentas `postgres_mcp_*` não estiverem na sua lista, trabalhe só com os arquivos (migrations, SQL) e diga no relatório que, para ler o banco, falta instalar o plugin no projeto e criar o perfil de conexão.
 - `neon` ou `supabase`: só quando o projeto usar banco na nuvem.
 
 ## Passagem de bastão (obrigatório no fim do relatório)

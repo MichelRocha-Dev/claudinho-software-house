@@ -4,11 +4,8 @@
 1. No navegador, abra **claude.ai → Plugins → Adicionar → Adicionar marketplace**.
 2. Digite `MichelRocha-Dev/claudinho-software-house` e confirme. Instale o plugin **software-house**.
 3. Feche o app do Claude **por completo** (inclusive o ícone perto do relógio) e abra de novo.
-4. Confira no terminal:
-   ```powershell
-   claude plugin list
-   ```
-   Deve aparecer `software-house@synced` em "Synced from claude.ai".
+4. Confira no app: abra uma sessão nova e digite `/software-house:equipe ajuda`. Deve aparecer a lista de comandos e dos 12 agentes.
+   (O `claude plugin list` do terminal **não mostra** os plugins da conta; isso é normal.)
 
 > Não instale também "para este computador": a cópia local vence a da conta.
 
@@ -21,8 +18,10 @@ claude plugin install software-house@claudinho-software-house --scope user
 ```
 
 ## 3. Núcleo: plugins que o time usa todo dia
-Instale na conta (claude.ai → Plugins), se ainda não tiver, os **obrigatórios**: superpowers, context7, playwright, frontend-design, modern-web-guidance (catálogo oficial) e postgres-skills (marketplace `microsoft/postgres-skills`).
+Instale na conta (claude.ai → Plugins), se ainda não tiver, os **obrigatórios**, todos do catálogo oficial: superpowers, context7, playwright, frontend-design e modern-web-guidance.
 Os **recomendados** e a loja de cada um estão na seção 1 do [catálogo](../plugins/software-house/skills/equipe/referencias/ferramentas.md).
+
+> O **postgres-skills** não entra na conta: o MCP dele fica ligado o tempo todo, então ele é instalado só nos projetos que têm banco (seção 2 do catálogo).
 
 ## 4. Ferramentas por projeto
 Não instale agora. Cada projeto instala o que precisar (seção 2 do [catálogo](../plugins/software-house/skills/equipe/referencias/ferramentas.md)); o comando `/software-house:equipe ferramentas` sugere e instala com a sua aprovação.
@@ -38,10 +37,7 @@ O plugin traz todas as regras do time dentro da skill `equipe`. Mas uma skill s�
 
 ## 6. Configuração inicial — passo a passo
 1. **Plugin do time** instalado (seção 1 ou 2) e app reaberto.
-2. **Núcleo obrigatório** instalado (seção 3). Confira com:
-   ```powershell
-   claude plugin list
-   ```
+2. **Núcleo obrigatório** instalado (seção 3). Confira em claude.ai → Plugins.
 3. **Configuração recomendada** colada no `~/.claude/CLAUDE.md` (seção 5), se quiser o gerente sempre ativo.
 4. **Teste:** abra uma sessão nova e digite `/software-house:equipe ajuda`. Deve aparecer a lista de comandos e dos 12 agentes.
 5. **Primeiro projeto:** abra a pasta dele e digite `/software-house:equipe iniciar`.

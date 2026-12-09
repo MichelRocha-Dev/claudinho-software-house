@@ -103,6 +103,6 @@ Portfólio mínimo para vagas: 3 projetos completos no GitHub (com README, teste
 1. **Modo aprendiz:** "faça a tarefa, mas antes me peça para tentar e depois compare com a sua".
 2. **Explique o porquê:** peça o relatório e pergunte sobre cada decisão.
 3. **Inverta os papéis:** escreva o código e chame o `revisor` e o `seguranca` para revisar você.
-4. **Registre:** `/professor registrar` guarda no seu caderno o que aprendeu.
+4. **Registre:** anote o que aprendeu num caderno seu (arquivo, app de notas ou um plugin pessoal, como um "professor"). O `registrar` do time lembra você no fim do dia.
 
 > **Desafio:** antes de ler a Etapa 3, tente responder com suas palavras: o que acontece, passo a passo, quando você clica em "Entrar" numa tela de login? Depois compare com o que aprender nas etapas 3, 4 e 7.

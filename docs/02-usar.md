@@ -55,8 +55,10 @@ Esqueceu onde parou? Abra o projeto e rode `status`. Ele também avisa **quais f
 
 | Onde | O quê | Como |
 |---|---|---|
-| **Conta** (claude.ai → Plugins) | O que você usa todo dia: este time, superpowers, context7, impeccable… | Instala uma vez; vale em todo computador |
-| **Projeto** | O que só alguns projetos usam: animação, 3D, vídeo, deploy, SEO… | `claude plugin install <plugin>@<loja> --scope project` dentro da pasta |
+| **Conta** (claude.ai → Plugins) | O que você usa todo dia e é leve: este time, superpowers, context7, playwright, impeccable… | Instala uma vez; vale em todo computador |
+| **Projeto** | O que só alguns projetos usam ou é pesado: banco (postgres-skills), animação, 3D, vídeo, deploy, SEO… | `claude plugin install <plugin>@<loja> --scope project` dentro da pasta |
+
+**Por que o banco fica no projeto?** O postgres-skills traz um MCP (programa que liga o Claude ao banco) que fica rodando em toda sessão. Instalado só no projeto com banco, ele não gasta nada nos outros. E cada projeto usa **o seu próprio usuário do banco**, só de leitura (passo a passo no catálogo, seção 2).
 
 A lista completa (para que serve, quando usar, quem usa, comando) está em
 [`plugins/software-house/skills/equipe/referencias/ferramentas.md`](../plugins/software-house/skills/equipe/referencias/ferramentas.md).
@@ -81,7 +83,8 @@ O gerente faz os passos 2–5 por você quando você aprova. Fora daquela pasta 
 - **Em outro computador?** Abra o projeto e rode `status`: ele avisa o que falta instalar ali e mostra o comando.
 - **As skills ficam duplicadas?** Não. O time não copia as skills dos outros plugins, só sabe usá-las ("use se estiver disponível").
 - **Quanto custa uma ferramenta ligada?** `claude plugin details <nome>` mostra o custo fixo por sessão.
-- **Como desligo algo da conta sem desinstalar?** `claude plugin disable <nome>@synced --scope user` (vale para este computador). Para ligar: `enable`.
+- **Como desligo algo da conta sem desinstalar?** Em claude.ai → Plugins, desligue o plugin e reabra o app. (O terminal não enxerga os plugins da conta.)
+- **E um plugin instalado no projeto?** Na pasta do projeto: `claude plugin disable <plugin>@<loja> --scope project` (para ligar: `enable`).
 
 ### Manter o catálogo em dia (ferramentas novas)
 Sai skill, plugin ou MCP novo o tempo todo. Para não pesquisar toda hora, a pesquisa fica num comando só, que você roda quando quiser:

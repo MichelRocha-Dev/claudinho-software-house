@@ -24,7 +24,12 @@ Fase atual e próximos passos: `docs/projeto/STATUS.md`. Histórico diário: `do
 - <Regras específicas: padrões de pastas, nomes, idioma da interface...>
 
 ## Ferramentas extras deste projeto
-Instaladas com `--scope project` (em outro computador, rode o comando uma vez):
-| Ferramenta | Para quê | Comando de instalação |
-|---|---|---|
-| <ex.: gsap-skills> | <animações da landing> | `claude plugin install gsap-skills@gsap-skills --scope project` |
+Instaladas só neste projeto (em outro computador, rode o comando uma vez):
+| Ferramenta | Tipo | Para quê | Comando de instalação |
+|---|---|---|---|
+| <ex.: gsap-skills> | plugin (skills) | <animações da landing> | `claude plugin install gsap-skills@gsap-skills --scope project` |
+| <ex.: postgres-skills> | plugin (skill + MCP) | <ler o banco local> | `claude plugin install postgres-skills@postgres-skills --scope project` |
+
+## Banco de dados (se houver)
+- Perfil de conexão do MCP: `<nome-do-perfil, ex.: loja-dev>` (somente leitura; a senha fica no cofre do sistema, nunca aqui).
+- Em outro computador, criar o perfil de novo: catálogo de ferramentas do time, seção 2.1.

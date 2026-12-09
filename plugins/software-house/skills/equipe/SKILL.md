@@ -57,7 +57,7 @@ Cada arquivo nasce **quando a fase dele chega**, a partir de `modelos/`. O agent
 ### iniciar
 Prepara um projeto (novo ou existente) para o time.
 1. Se já existe código: leia a estrutura, o `package.json` (ou equivalente), o README e o Git (só leitura). Se é novo: pergunte a ideia em 3–5 perguntas curtas (o que é, para quem, o que não pode faltar, prazo, tecnologia preferida — padrão JavaScript + PostgreSQL).
-2. Pergunte quais **áreas** o projeto terá (site/app com telas, API, banco, animações, 3D, vídeo, publicação na internet, SEO/marketing) e consulte `referencias/ferramentas.md` para sugerir as ferramentas extras.
+2. Pergunte quais **áreas** o projeto terá (site/app com telas, API, banco, animações, 3D, vídeo, publicação na internet, SEO/marketing) e consulte `referencias/ferramentas.md` para sugerir as ferramentas extras. Se tiver **banco PostgreSQL**, sugira o `postgres-skills` no projeto e o perfil de conexão próprio (seção 2.1 do catálogo).
 3. Mostre um **rascunho** do `CLAUDE.md` (modelo em `modelos/CLAUDE.md`) e do `docs/projeto/STATUS.md`. Grave só depois da aprovação.
 4. Para cada ferramenta extra aprovada, peça aprovação e instale **no projeto** (ver "ferramentas").
 5. Próximo passo: `produto` (projeto novo) ou `status` (projeto existente).
@@ -81,7 +81,7 @@ Coloca o time para trabalhar no próximo passo.
 Fecha o expediente.
 1. Acrescente ao `docs/projeto/DIARIO.md` uma entrada com a data de hoje: feito, decidido, aprendido, pendente, próximo passo.
 2. Atualize `STATUS.md`. Se houve entrega, proponha a linha do `CHANGELOG.md`.
-3. Se houve aprendizado, instalação ou erro resolvido, lembre o usuário do `/professor registrar` (caderno pessoal).
+3. Se houve aprendizado, instalação ou erro resolvido e o usuário tiver uma ferramenta pessoal de anotações (ex.: o plugin `professor`), lembre-o de registrar lá.
 4. Pergunte se quer fazer o commit (com `/commit`, só com aprovação).
 
 ### ajuda
@@ -93,10 +93,13 @@ Mostre, curto: os comandos desta skill com uma linha cada, os 12 agentes com uma
 3. **Instalar no projeto** (com aprovação, rodando na pasta do projeto):
    - `claude plugin marketplace add <dono/repo>` (só se a loja ainda não estiver adicionada neste computador)
    - `claude plugin install <plugin>@<loja> --scope project`
-   - Atualize a seção "Ferramentas extras deste projeto" do `CLAUDE.md` e anote no `DIARIO.md`.
+   - Se a loja não é a oficial, proponha acrescentá-la em `extraKnownMarketplaces` no `.claude/settings.json` do projeto (modelo no início do catálogo), para outro computador já conhecê-la.
+   - Atualize a seção "Ferramentas extras deste projeto" do `CLAUDE.md` (com o tipo: plugin, skill ou MCP) e anote no `DIARIO.md`.
    - Avise: a ferramenta só aparece numa **sessão nova**; em outro computador, o comando de instalação precisa ser rodado uma vez.
 4. Skill que vem só em .zip: descompactar em `.claude/skills/<nome>/` do projeto (confira a licença antes).
-5. Nunca instale nada sem a aprovação explícita do usuário para aquela instalação.
+5. MCP sem plugin: `claude mcp add --scope project ...` (grava o `.mcp.json`; seção 2.2 do catálogo). Senha ou token nunca no arquivo.
+6. **postgres-skills**: além de instalar, o usuário cria o usuário do banco só de leitura e o perfil de conexão (seção 2.1 do catálogo). Mostre os comandos; **não** crie perfis, não peça e não digite senhas. Grave no `CLAUDE.md` só o nome do perfil.
+7. Nunca instale nada sem a aprovação explícita do usuário para aquela instalação.
 
 ### catalogo
 Procura ferramentas novas (skills, plugins, MCPs) e mantém o catálogo atualizado. Só roda quando o usuário pede: é o único comando que pesquisa na internet.
