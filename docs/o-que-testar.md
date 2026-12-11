@@ -17,9 +17,10 @@
 ## Resultados
 | # | Resultado |
 |---|---|
-| 1 | ✅ No app: os 12 agentes `software-house:*` e a skill `/software-house:equipe` aparecem. O `claude plugin list` do terminal ainda não mostra os plugins da conta (o app os guarda em outra pasta). |
+| 1 | ✅ No app: os 12 agentes `software-house:*` e a skill `/software-house:equipe` aparecem. O `claude plugin list` do terminal mostra só parte dos plugins da conta (o software-house não aparece) e se atualiza quando o Claude roda no terminal; o que vale é o app. |
 | 2 | ✅ O `arquiteto` usou o context7 (MCP de outro plugin) e recebeu o ID da biblioteca. |
 | 3 | ✅ O `frontend` recebeu o conteúdo das 3 skills do cabeçalho. Skill faltando: a documentação diz que ela é pulada com um aviso (o agente não quebra). |
 | 6 | ✅ (reteste 08/12) Na 1ª vez (07/12) falhou: faltava a ferramenta `Skill` na lista `tools`. Depois da correção na 0.2.0, o `frontend` achou o `impeccable:impeccable` (instalado na conta, fora do cabeçalho dele) e carregou a skill. |
+| 9 | ✅ (10/12) Depois de limpar a conta e reabrir o app, o `ajuda` da 0.4.0 mostrou "Ferramentas da empresa: ok" (9 conferidas na sessão; security-guidance e typescript-lsp conferidos na pasta da conta). |
 
-Faltam os testes 5, 7, 8, 9 e 10. Quando os testes 1–3 e 5–10 passarem, mudar a versão para 1.0.0 no CHANGELOG.
+Faltam os testes 5, 7, 8 e 10. Quando os testes 1–3 e 5–10 passarem, mudar a versão para 1.0.0 no CHANGELOG.
