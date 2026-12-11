@@ -12,6 +12,18 @@
       "source": "./plugins/software-house",
       "description": "12 agentes (produto, design, arquitetura, banco, backend, frontend, testes, depuração, revisão, segurança, DevOps e documentação) e a skill do gerente, que guarda a memória do projeto em docs/projeto/.",
       "category": "development"
+    },
+    {
+      "name": "postgres-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "microsoft/postgres-skills",
+        "path": "plugin",
+        "ref": "main"
+      },
+      "description": "Ferramenta extra, por projeto (Microsoft, MIT): boas práticas de PostgreSQL e MCP para ler o banco local. Instale só em projetos com banco: claude plugin install postgres-skills@claudinho-software-house --scope project. Vem direto do repositório da Microsoft e se atualiza sozinho.",
+      "category": "database",
+      "homepage": "https://github.com/microsoft/postgres-skills"
     }
   ]
 }

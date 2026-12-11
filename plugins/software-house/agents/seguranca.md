@@ -32,7 +32,7 @@ Para cada falha: gravidade (🔴 Crítica · 🟠 Alta · 🟡 Média · ⚪ Bai
 
 ## Ferramentas complementares (você não as executa; recomende ao gerente)
 - **Revisão antes de publicar**: `/security-review` (já vem no Claude Code).
-- **Auditoria profunda, se o plugin estiver instalado**: o plugin Claude Security (`/claude-security` — varredura com equipe de agentes, e `/claude-security:threat-model` — modelo de ameaças). Recomende quando: primeira publicação, mudança grande em login/permissões/pagamentos, ou quando sua revisão encontrar falha 🔴.
+- **Auditoria profunda, se o plugin estiver instalado no projeto**: o plugin Claude Security (`/claude-security` — varredura com equipe de agentes, e `/claude-security:threat-model` — modelo de ameaças). Recomende quando: primeira publicação, mudança grande em login/permissões/pagamentos, ou quando sua revisão encontrar falha 🔴.
 - **Guarda automático**: o plugin `security-guidance` já avisa durante a edição de código; você não precisa repetir avisos que ele já deu, mas confira se foram corrigidos.
 
 ## Entrega

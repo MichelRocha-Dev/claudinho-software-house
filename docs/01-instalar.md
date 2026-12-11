@@ -1,15 +1,22 @@
 # Instalar a Team Software House Claudinho
 
-## 1. Na sua conta (vale em qualquer computador) — recomendado
-1. No navegador, abra **claude.ai → Plugins → Adicionar → Adicionar marketplace**.
-2. Digite `MichelRocha-Dev/claudinho-software-house` e confirme. Instale o plugin **software-house**.
-3. Feche o app do Claude **por completo** (inclusive o ícone perto do relógio) e abra de novo.
-4. Confira no app: abra uma sessão nova e digite `/software-house:equipe ajuda`. Deve aparecer a lista de comandos e dos 12 agentes.
-   (O `claude plugin list` do terminal **não mostra** os plugins da conta; isso é normal.)
+## Onde instalar: na sua conta (claude.ai)
+Instale tudo pela **conta** (claude.ai → Plugins). Só ela vale em qualquer computador, no navegador e nas sessões na nuvem. O que se instala pelo terminal fica só naquele computador.
 
-> Não instale também "para este computador": a cópia local vence a da conta.
+As ferramentas ficam em três camadas (detalhes no [catálogo](../plugins/software-house/skills/equipe/referencias/ferramentas.md)):
+- **Conta (geral):** o que qualquer pessoa usaria no Claude, mesmo sem programar. É seu; o time não depende disso.
+- **Empresa:** o time e as ferramentas que ele usa em quase todo projeto (seções 1 e 3 abaixo).
+- **Projeto:** extras que só alguns projetos usam (seção 4).
+
+## 1. O time (na conta)
+1. No navegador, abra **claude.ai → Plugins → Adicionar → Adicionar marketplace**.
+2. Digite `MichelRocha-Dev/claudinho-software-house` e confirme. Instale o plugin **software-house** (o postgres-skills da mesma loja **não**: ele é por projeto).
+3. Faça a seção 3 antes de reabrir o app.
+
+> Não instale o time também pelo terminal ("para este computador"): seriam duas cópias.
 
 ## 2. Só neste computador (alternativa, pelo terminal)
+Só se você não usa o claude.ai. Não vale no navegador nem em outro computador.
 ```powershell
 claude plugin marketplace add MichelRocha-Dev/claudinho-software-house
 ```
@@ -17,14 +24,19 @@ claude plugin marketplace add MichelRocha-Dev/claudinho-software-house
 claude plugin install software-house@claudinho-software-house --scope user
 ```
 
-## 3. Núcleo: plugins que o time usa todo dia
-Instale na conta (claude.ai → Plugins), se ainda não tiver, os **obrigatórios**, todos do catálogo oficial: superpowers, context7, playwright, frontend-design e modern-web-guidance.
-Os **recomendados** e a loja de cada um estão na seção 1 do [catálogo](../plugins/software-house/skills/equipe/referencias/ferramentas.md).
+## 3. Ferramentas da empresa (na conta, uma por uma, uma vez)
+O claude.ai não tem "instalar tudo": ligue cada uma em **claude.ai → Plugins**, todas da loja oficial (já conectada):
 
-> O **postgres-skills** não entra na conta: o MCP dele fica ligado o tempo todo, então ele é instalado só nos projetos que têm banco (seção 2 do catálogo).
+superpowers · context7 · playwright · frontend-design · modern-web-guidance · commit-commands · claude-md-management · claude-code-setup · security-guidance · typescript-lsp
+
+Para que serve cada uma: seção 1 do [catálogo](../plugins/software-house/skills/equipe/referencias/ferramentas.md). Depois, feche o app do Claude **por completo** (inclusive o ícone perto do relógio) e abra de novo.
+
+> Esqueceu alguma? O gerente confere: o `/software-house:equipe ajuda` mostra "Falta ligar na conta: ...".
 
 ## 4. Ferramentas por projeto
-Não instale agora. Cada projeto instala o que precisar (seção 2 do [catálogo](../plugins/software-house/skills/equipe/referencias/ferramentas.md)); o comando `/software-house:equipe ferramentas` sugere e instala com a sua aprovação.
+Não instale agora. Cada projeto instala o que precisar, por área (banco, telas, animação, pagamento, publicação...): seção 2 do [catálogo](../plugins/software-house/skills/equipe/referencias/ferramentas.md). O gerente sugere no `iniciar` e no `status` e instala com a sua aprovação.
+
+> Isso inclui o **postgres-skills** (banco) e o **impeccable** (acabamento de telas): os dois são pesados para ficar ligados em todo projeto.
 
 ## 5. Configuração recomendada (fora do projeto)
 O plugin traz todas as regras do time dentro da skill `equipe`. Mas uma skill só "acorda" quando você a chama (`/software-house:equipe ...`) ou faz um pedido que combina com ela ("como está o projeto?"). Para o Claude agir como gerente **em toda conversa de projeto de software**, acrescente ao final do seu `~/.claude/CLAUDE.md` (crie o arquivo se não existir):
@@ -36,10 +48,10 @@ O plugin traz todas as regras do time dentro da skill `equipe`. Mas uma skill s�
 > Isso vale para todos os seus projetos. Se preferir que valha só num projeto, cole no `CLAUDE.md` daquele projeto (o comando `iniciar` já faz isso pelo modelo).
 
 ## 6. Configuração inicial — passo a passo
-1. **Plugin do time** instalado (seção 1 ou 2) e app reaberto.
-2. **Núcleo obrigatório** instalado (seção 3). Confira em claude.ai → Plugins.
+1. **Plugin do time** instalado (seção 1 ou 2).
+2. **Ferramentas da empresa** ligadas (seção 3) e app reaberto.
 3. **Configuração recomendada** colada no `~/.claude/CLAUDE.md` (seção 5), se quiser o gerente sempre ativo.
-4. **Teste:** abra uma sessão nova e digite `/software-house:equipe ajuda`. Deve aparecer a lista de comandos e dos 12 agentes.
+4. **Teste:** abra uma sessão nova e digite `/software-house:equipe ajuda`. Deve aparecer a lista de comandos, dos 12 agentes e "Ferramentas da empresa: ok" (ou o que falta ligar).
 5. **Primeiro projeto:** abra a pasta dele e digite `/software-house:equipe iniciar`.
 
 ## Desinstalar

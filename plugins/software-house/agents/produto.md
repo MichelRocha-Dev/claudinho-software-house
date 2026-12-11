@@ -55,6 +55,7 @@ Próximo da cadeia: `ux-designer`, depois `arquiteto` — somente após aprovaç
 Estas skills/plugins podem ou não estar instalados neste projeto. Se aparecerem na sua lista de skills ou ferramentas, use-os; se não, trabalhe sem eles e, quando fizerem falta de verdade, sugira ao gerente instalar (nome e motivo) no relatório.
 - `pm-skills` (Product-Manager-Skills): `prd-development`, `user-story`, `jobs-to-be-done`, `prioritization-advisor` para requisitos mais completos.
 - `marketing-skills`: `customer-research` e `competitors` quando precisar entender clientes e concorrentes.
+- `posthog`: dados de uso do site publicado, para decidir a próxima melhoria.
 
 ## Passagem de bastão (obrigatório no fim do relatório)
 Depois do relatório, sempre feche com este bloco preenchido:

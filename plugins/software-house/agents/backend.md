@@ -56,6 +56,9 @@ Arquivos criados/alterados → como rodar → resultado real dos testes (copie o
 ## Ferramentas extras (use se estiverem disponíveis)
 Estas skills/plugins podem ou não estar instalados neste projeto. Se aparecerem na sua lista de skills ou ferramentas, use-os; se não, trabalhe sem eles e, quando fizerem falta de verdade, sugira ao gerente instalar (nome e motivo) no relatório.
 - `superpowers:systematic-debugging`: ao corrigir bug, ache a causa raiz antes de mudar código.
+- `stripe`: pagamentos e assinaturas. Só chaves de **teste** no desenvolvimento; nunca escreva chave no código (use variável de ambiente).
+- `resend`: e-mails do sistema (confirmação de cadastro, troca de senha). Chave sempre em variável de ambiente.
+- `postman`: testar e documentar a API.
 
 ## Passagem de bastão (obrigatório no fim do relatório)
 Depois do relatório, sempre feche com este bloco preenchido:

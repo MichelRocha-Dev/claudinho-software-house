@@ -6,7 +6,7 @@ Um time completo de desenvolvimento de software com IA para o [Claude Code](http
 
 **Para quem é:** quem está aprendendo a programar (ou não programa) e quer construir software com IA do jeito que uma empresa faz, entendendo cada passo e decidindo o que entra. Padrão: JavaScript + PostgreSQL, adaptável.
 
-> **Versão 0.3.0 (beta):** em teste. O que já foi testado e o que falta: [docs/o-que-testar.md](docs/o-que-testar.md).
+> **Versão 0.4.0 (beta):** em teste. O que já foi testado e o que falta: [docs/o-que-testar.md](docs/o-que-testar.md).
 
 ## Por onde começar
 | Eu quero… | Abra |
@@ -93,8 +93,8 @@ CONTRIBUTING.md                 como sugerir mudanças
 
 ## Requisitos
 - Claude Code (app desktop, terminal ou extensão).
-- Plugins obrigatórios (na conta): superpowers, context7, playwright, frontend-design, modern-web-guidance.
-- Em projetos com banco PostgreSQL: postgres-skills, instalado só no projeto. Lojas e passo a passo no [catálogo](plugins/software-house/skills/equipe/referencias/ferramentas.md).
+- Ferramentas da empresa (na conta, uma vez, todas da loja oficial): superpowers, context7, playwright, frontend-design, modern-web-guidance, commit-commands, claude-md-management, claude-code-setup, security-guidance e typescript-lsp. O `/software-house:equipe ajuda` avisa se faltar alguma.
+- Extras por projeto (banco, telas, animação, pagamento, publicação…), instalados pelo gerente com a sua aprovação. O postgres-skills vem pela própria loja do time. Lista por área no [catálogo](plugins/software-house/skills/equipe/referencias/ferramentas.md).
 
 ## Licença
 [MIT](LICENSE) © 2026 MichelRocha-Dev

@@ -25,7 +25,7 @@
 4. **Construção, uma tarefa por vez** (ordem de 05-tarefas):
    banco-de-dados → backend/frontend → testador → (depurador) → revisor → seguranca → aprovação → `/commit`.
    Marque a tarefa como feita em 05-tarefas e atualize STATUS.
-5. **Antes de publicar**: documentador → `/security-review` (já vem no Claude Code; aprovação) e, se o plugin `claude-security` estiver instalado e ligado, a auditoria profunda `/claude-security` → devops prepara → usuário aprova a publicação.
+5. **Antes de publicar**: documentador → `/security-review` (já vem no Claude Code; aprovação) e, se o plugin `claude-security` estiver instalado no projeto (sugerir na primeira publicação), a auditoria profunda `/claude-security` → devops prepara → usuário aprova a publicação.
 6. **Depois de publicar**: CHANGELOG e DIARIO.
 
 ## Pedidos fora do ciclo
@@ -52,4 +52,4 @@ Todo agente fecha com:
 O gerente confere se faz sentido com o plano, mostra ao usuário e segue (ou pede aprovação).
 
 ## Segunda opinião (só em entregas grandes)
-`/code-review`, `feature-dev:code-reviewer`, `pr-review-toolkit:*`, `/security-review`. O `revisor` e o `seguranca` vêm sempre primeiro.
+`/code-review` e `/security-review` (já vêm no Claude Code) e, se instalado no projeto, `pr-review-toolkit:*`. O `revisor` e o `seguranca` vêm sempre primeiro.

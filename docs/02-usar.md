@@ -53,12 +53,15 @@ Esqueceu onde parou? Abra o projeto e rode `status`. Ele também avisa **quais f
 
 ## 4. Ferramentas: na conta ou no projeto
 
-| Onde | O quê | Como |
+| Camada | O quê | Como |
 |---|---|---|
-| **Conta** (claude.ai → Plugins) | O que você usa todo dia e é leve: este time, superpowers, context7, playwright, impeccable… | Instala uma vez; vale em todo computador |
-| **Projeto** | O que só alguns projetos usam ou é pesado: banco (postgres-skills), animação, 3D, vídeo, deploy, SEO… | `claude plugin install <plugin>@<loja> --scope project` dentro da pasta |
+| **Conta (geral)** | O que qualquer pessoa usaria no Claude, mesmo sem programar | claude.ai → Plugins; é seu, o time não depende disso |
+| **Empresa** | Este time e as ferramentas que ele usa em quase todo projeto: superpowers, context7, playwright… | claude.ai → Plugins, uma por uma, uma vez; vale em todo computador e no navegador |
+| **Projeto** | O que só alguns projetos usam ou é pesado: banco (postgres-skills), acabamento de telas (impeccable), animação, pagamento, publicação… | O gerente instala dentro da pasta (`--scope project`), com a sua aprovação |
 
-**Por que o banco fica no projeto?** O postgres-skills traz um MCP (programa que liga o Claude ao banco) que fica rodando em toda sessão. Instalado só no projeto com banco, ele não gasta nada nos outros. E cada projeto usa **o seu próprio usuário do banco**, só de leitura (passo a passo no catálogo, seção 2).
+**Nada repetido:** o catálogo não aceita duas ferramentas que fazem o mesmo, nem o mesmo plugin por duas lojas. Revisão de código, simplificação e revisão de segurança já vêm no Claude Code (`/code-review`, `/simplify`, `/security-review`).
+
+**Por que o banco fica no projeto?** O postgres-skills traz um MCP (programa que liga o Claude ao banco) que fica rodando em toda sessão. Instalado só no projeto com banco, ele não gasta nada nos outros. E cada projeto usa **o seu próprio usuário do banco**, só de leitura (passo a passo no catálogo, seção 2.1). Ele vem pela **loja do time** (direto do repositório da Microsoft, atualizando sozinho), então você não precisa adicionar outra loja.
 
 A lista completa (para que serve, quando usar, quem usa, comando) está em
 [`plugins/software-house/skills/equipe/referencias/ferramentas.md`](../plugins/software-house/skills/equipe/referencias/ferramentas.md).
@@ -83,12 +86,12 @@ O gerente faz os passos 2–5 por você quando você aprova. Fora daquela pasta 
 - **Em outro computador?** Abra o projeto e rode `status`: ele avisa o que falta instalar ali e mostra o comando.
 - **As skills ficam duplicadas?** Não. O time não copia as skills dos outros plugins, só sabe usá-las ("use se estiver disponível").
 - **Quanto custa uma ferramenta ligada?** `claude plugin details <nome>` mostra o custo fixo por sessão.
-- **Como desligo algo da conta sem desinstalar?** Em claude.ai → Plugins, desligue o plugin e reabra o app. (O terminal não enxerga os plugins da conta.)
+- **Como desligo algo da conta?** O claude.ai não tem "desligar", só **Excluir** (em claude.ai → Plugins). Por isso o que é pesado ou de uso raro fica por projeto. Excluir uma loja também desinstala os plugins dela.
 - **E um plugin instalado no projeto?** Na pasta do projeto: `claude plugin disable <plugin>@<loja> --scope project` (para ligar: `enable`).
 
 ### Manter o catálogo em dia (ferramentas novas)
 Sai skill, plugin ou MCP novo o tempo todo. Para não pesquisar toda hora, a pesquisa fica num comando só, que você roda quando quiser:
-- **No repositório do time** (`claudinho-software-house`): `catalogo` pesquisa nas fontes fixas, avalia (utilidade, repetição, licença, segurança, custo) e mostra uma tabela dizendo se cada novidade vai para o **núcleo**, para **por projeto** ou fica como **não recomendada**. Você aprova o que entra.
+- **No repositório do time** (`claudinho-software-house`): `catalogo` pesquisa nas fontes fixas, avalia (utilidade, repetição, licença, segurança, custo) e mostra uma tabela dizendo se cada novidade vai para a **empresa**, para **por projeto** (e em qual área) ou fica como **repetida / não recomendada**. Você aprova o que entra.
 - **Num projeto**: `catalogo` procura só o que aquele projeto precisa. O que servir para outros projetos vai para `docs/sugestoes-de-ferramentas.md` (caixa de entrada), avaliado na próxima rodada no repositório do time.
 - **Lembrete automático**: o `status` mostra há quantos dias o catálogo foi conferido e sugere o `catalogo` depois de 30 dias. Ele mesmo não pesquisa (não gasta).
 

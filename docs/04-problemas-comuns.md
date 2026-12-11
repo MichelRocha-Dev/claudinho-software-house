@@ -8,7 +8,7 @@
 | A ferramenta que acabei de instalar não aparece | Plugins só carregam no começo da sessão | Abra uma **sessão nova** |
 | O agente não usa uma ferramenta extra instalada (ex.: impeccable, gsap) | Versão antiga do plugin, sem a ferramenta `Skill` nos agentes (corrigido na 0.2.0) | Atualize o plugin (claude.ai → Plugins → software-house) e reabra o app |
 | O gerente não segue o fluxo sozinho | A skill só "acorda" quando chamada ou quando o pedido combina com ela | Use `/software-house:equipe ...` ou cole a "Configuração recomendada" no `CLAUDE.md` ([01-instalar.md](01-instalar.md), seção 5) |
-| Um agente diz que falta uma skill (TDD, design...) | Plugin do núcleo não instalado | Instale os obrigatórios ([01-instalar.md](01-instalar.md), seção 3) |
+| Um agente diz que falta uma skill (TDD, design...) | Ferramenta da empresa não ligada na conta | Rode `/software-house:equipe ajuda`: ele mostra o que falta. Ligue em claude.ai → Plugins ([01-instalar.md](01-instalar.md), seção 3) |
 | O `banco-de-dados` não consegue ler o banco ou diz que falta a skill de PostgreSQL | O postgres-skills não está instalado **neste projeto**, ou falta o perfil de conexão neste computador | Rode `/software-house:equipe ferramentas`: ele mostra os comandos (catálogo, seção 2) |
 | Ferramenta instalada num projeto não existe em outro computador | Instalação `--scope project` grava a escolha no projeto, mas cada PC baixa uma vez | Rode `/software-house:equipe status`: ele mostra o comando que falta |
 | Mudei um agente aqui e nada mudou no Claude | O Claude usa a cópia instalada, não esta pasta | Commit, push e atualizar o plugin ([03-atualizar.md](03-atualizar.md)) |

@@ -70,6 +70,7 @@ Tabela de critérios (passou/falhou) → testes criados → falhas encontradas c
 Estas skills/plugins podem ou não estar instalados neste projeto. Se aparecerem na sua lista de skills ou ferramentas, use-os; se não, trabalhe sem eles e, quando fizerem falta de verdade, sugira ao gerente instalar (nome e motivo) no relatório.
 - `webapp-testing` (anthropic-agent-skills): roteiros de teste de aplicações web.
 - `chrome-devtools-mcp`: medir desempenho e investigar a página no Chrome.
+- `postman`: testar as rotas da API (só no servidor local).
 - `trailofbits` `property-based-testing` / `mutation-testing`: testes mais fortes em regras críticas.
 
 ## Passagem de bastão (obrigatório no fim do relatório)

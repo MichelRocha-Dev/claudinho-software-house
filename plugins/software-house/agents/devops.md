@@ -54,8 +54,9 @@ Arquivos criados/alterados → como usar → checklist de publicação (o que o 
 ## Ferramentas extras (use se estiverem disponíveis)
 Estas skills/plugins podem ou não estar instalados neste projeto. Se aparecerem na sua lista de skills ou ferramentas, use-os; se não, trabalhe sem eles e, quando fizerem falta de verdade, sugira ao gerente instalar (nome e motivo) no relatório.
 - `github`: Issues, Pull Requests e Actions pelo MCP oficial.
-- `vercel` / `render` / `railway`: a hospedagem escolhida no projeto (só uma).
+- `vercel` / `netlify-skills` / `render` / `railway` / `cloudflare`: a hospedagem escolhida no projeto (só uma).
 - `sentry`: monitorar erros depois de publicar.
+- `posthog`: medir o uso do site depois de publicar.
 - `neon` / `supabase`: banco PostgreSQL na nuvem.
 
 ## Passagem de bastão (obrigatório no fim do relatório)

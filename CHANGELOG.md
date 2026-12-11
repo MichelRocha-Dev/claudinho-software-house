@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.4.0] - 2026-12-10 (beta)
+### Adicionado
+- A loja do time traz o **postgres-skills** (da Microsoft, direto do repositório deles, atualizando sozinho). Não é mais preciso adicionar a loja da Microsoft: instale com `postgres-skills@claudinho-software-house`, só no projeto.
+- Comando "Conferir a empresa" no `ajuda` e no `status`: o gerente mostra quais ferramentas da empresa faltam ligar na conta.
+- Regra "nada repetido" no gerente e nos critérios do catálogo.
+- Catálogo: stripe, resend, postman, posthog, netlify-skills, cloudflare e pr-review-toolkit; dicas "use se disponível" no backend, testador, devops e produto.
+### Alterado
+- Ferramentas em **três camadas**: conta (geral, de qualquer pessoa), empresa (o time e o que ele usa em quase todo projeto) e projeto (extras).
+- Empresa: entram commit-commands, claude-md-management, claude-code-setup, security-guidance e typescript-lsp.
+- **impeccable** e **claude-security** passam a ser por projeto (pesados: agentes e hooks).
+- Seção 2 do catálogo organizada por área (banco, telas, animação, testes, segurança, pagamento, publicação, monitoramento, produto).
+- `01-instalar`: tudo pela conta (vale em todo computador e no navegador), lista das ferramentas da empresa.
+- Segunda opinião usa os comandos embutidos (`/code-review`, `/security-review`); `feature-dev`, `code-review` (plugin) e `code-simplifier` ficam como repetidos.
+### Corrigido
+- `02-usar` dizia que dá para desligar plugin da conta: no claude.ai só existe Excluir.
+
 ## [0.3.0] - 2026-12-08 (beta)
 ### Alterado
 - `postgres-skills` saiu do núcleo e passou a ser **por projeto**: o MCP dele fica rodando a sessão inteira e só serve em projeto com banco. Cada projeto usa o seu próprio usuário do banco, só de leitura, por um perfil de conexão (catálogo, seção 2.1).
